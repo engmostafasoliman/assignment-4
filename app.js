@@ -17,7 +17,10 @@ app.get("/users", (req, res, next) => {
 });
 app.post("/add-user", (req, res, next) => {
     users.push({name:req.body.username});
-    res.redirect("/users");
+    if(req.statusCode === 200){
+        res.redirect("/users");
+    }
+    
 });
 
 
